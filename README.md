@@ -20,7 +20,7 @@ The base code is derived from the **ns-3-dev version (June 2021)** and remains f
 This extended version introduces innovative features for **energy-efficient management of Bandwidth Parts (BWPs)** through **Multi-Armed Bandit (MAB)** algorithms operating in **both decentralized and centralized** modes.
 
 The framework supports research on:
-- 5G NR and O-RAN RIC experimentation  
+- 5G NR experimentation  
 - IoT/mMTC traffic modeling  
 - Machine Learning-based RRM (Radio Resource Management)  
 - Energy-aware scheduling and BWP switching dynamics  
@@ -132,6 +132,24 @@ Refer to the ns-3 contribution guide:
 [https://www.nsnam.org/developers/contributing-code/](https://www.nsnam.org/developers/contributing-code/)
 
 ---
+## Future Work and Planned Updates
+
+This extended version of the simulator is currently based on **ns-3-dev (June 2021)** and **5GLENA v1.2**.  
+Future releases aim to expand its capabilities and ensure alignment with modern open RAN paradigms.
+
+### Planned updates include:
+
+1. **Migration to newer ns-3 and 5G-LENA versions**  
+   - Refactoring and validation of all custom modules (BWP management, MAB algorithms, and energy modeling) to ensure compatibility with the latest stable releases of the 5G-LENA framework and ns-3 core.  
+   - Updating deprecated APIs and improving code structure for long-term maintainability.
+
+2. **Compliance with the O-RAN Alliance specifications**  
+   - Integration of interfaces to support interaction with **O-RAN RIC** components (near-RT and non-RT).  
+   - Definition of **E2 nodes**, **xApp/rApp communication**, and standardized control messages for real-time RRM experimentation.  
+   - Enabling this version to act as an **O-RAN-compliant simulation environment**, suitable for testing intelligent control strategies within open RAN architectures.
+
+These updates are intended to make this repository a bridge between **academic network simulation** and **O-RAN-compliant testbed experimentation**.
+
 
 ## Acknowledgments
 
