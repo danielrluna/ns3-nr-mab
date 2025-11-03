@@ -1,1 +1,143 @@
-# ns3-5glena-mab
+# The Extended 5GLENA-ns3 Framework
+====================================
+
+## Table of Contents
+
+1. [An overview](#an-open-source-extension)  
+2. [Framework composition](#framework-composition)  
+3. [Building the simulator](#building-the-simulator)  
+4. [Running simulations](#running-simulations)  
+5. [Documentation and references](#documentation-and-references)  
+6. [Development version and contributions](#development-version-and-contributions)
+
+---
+
+## An Open Source Extension
+
+This repository extends the **ns-3 network simulator** by integrating the **5GLENA framework (v1.2)** and an **energy consumption model** adapted from the [`mmwave-energy`](https://github.com/arghasen10/mmwave-energy) project.
+
+The base code is derived from the **ns-3-dev version (June 2021)** and remains fully compatible with the 5GLENA 5G NR stack.  
+This extended version introduces innovative features for **energy-efficient management of Bandwidth Parts (BWPs)** through **Multi-Armed Bandit (MAB)** algorithms operating in **both decentralized and centralized** modes.
+
+The framework supports research on:
+- 5G NR and O-RAN RIC experimentation  
+- IoT/mMTC traffic modeling  
+- Machine Learning-based RRM (Radio Resource Management)  
+- Energy-aware scheduling and BWP switching dynamics  
+
+---
+
+## Framework Composition
+
+This version integrates three key components:
+
+1. **ns-3-dev (June 2021)**  
+   The discrete-event simulation core.
+
+2. **5GLENA v1.2**  
+   A 5G NR simulation framework implementing PHY/MAC/RLC layers with gNB–UE topology control and RAN slicing support.
+
+3. **mmwave-energy Extension**  
+   Energy profiling system derived from [`mmwave-energy`](https://github.com/arghasen10/mmwave-energy), extended to model BWP-specific power states and dynamic adaptation.
+
+### New Functionalities
+
+- **Decentralized BWP Management (MAB-based):**  
+  Each UE autonomously selects its active BWP based on local performance rewards.
+
+- **Centralized BWP Management (Near-RT RIC Integration):**  
+  A control logic entity coordinates UE BWPs through centralized learning policies.
+
+- **Energy State Profiling:**  
+  Monitors instantaneous and accumulated power consumption across transmission, reception, idle, and sleep states per BWP.
+
+---
+
+## Building the Simulator
+
+To build the simulation framework and included examples, use the standard *waf* system as in ns-3.
+
+From the root directory (containing this README), execute:
+
+```bash
+./waf configure --enable-examples
+./waf
+```
+The compiled binaries will be placed in the `build/` directory.
+
+### Requirements
+
+- GCC or Clang (C++17 or later)  
+- Python 3.x  
+- Make, Git, CMake (for optional modules)  
+- ns-3 waf build system (included)
+
+For custom options, refer to `doc/build.txt`.
+
+---
+
+## Running Simulations
+
+The main simulation script is located in:
+
+
+```bash
+scratch/NrMmtc-M3_v7.cc
+```
+
+To execute it, run:
+
+```bash
+./waf --run "scratch/NrMmtc-M3_v7"
+```
+
+## Example Parameters
+
+Example configurations can be modified directly in the script or via command-line arguments, e.g.:
+
+```bash
+./waf --run "scratch/NrMmtc-M3_v7 --MabOn=1 --ueNumScenario=50 --simTime=10"
+```
+## Documentation and References
+
+Further documentation can be accessed through:
+
+- **ns-3 Official Site:** [https://www.nsnam.org](https://www.nsnam.org)  
+- **5GLENA Framework:** [https://cttc-lena.gitlab.io/5glena/](https://cttc-lena.gitlab.io/5glena/)  
+- **Energy Model Source:** [https://github.com/arghasen10/mmwave-energy](https://github.com/arghasen10/mmwave-energy)  
+- **API Reference (Doxygen):** [https://www.nsnam.org/doxygen/index.html](https://www.nsnam.org/doxygen/index.html)
+
+Documentation includes:
+- Tutorial and usage examples  
+- Reference manuals  
+- Developer guidelines for extending models  
+
+---
+
+## Development Version and Contributions
+
+To clone or update this project:
+
+```bash
+git clone https://github.com/<yourusername>/5glena-ns3-bwp-mab.git
+```
+
+We encourage open collaboration and contribution to enhance:
+- 5G NR models  
+- RRM and energy algorithms  
+- BWP adaptation strategies  
+- Integration with near-RT RIC or MAESTRO platforms  
+
+Refer to the ns-3 contribution guide:  
+[https://www.nsnam.org/developers/contributing-code/](https://www.nsnam.org/developers/contributing-code/)
+
+---
+
+## Acknowledgments
+
+This work extends the contributions of:
+- The **ns-3 Consortium**  
+- The **CTTC 5GLENA Development Team**  
+- The **mmwave-energy** authors  
+
+The extended version has been developed in the context of research on **energy-aware BWP adaptation** and **machine learning-based 5G network optimization**.
