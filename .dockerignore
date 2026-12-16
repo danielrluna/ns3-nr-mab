@@ -1,0 +1,5 @@
+# The toolchain build never needs repository content.
+**
+!containers/
+!containers/legacy/
+!containers/legacy/Dockerfile
