@@ -12,6 +12,15 @@ Follow the [v1.1 quickstart](https://github.com/danielrluna/ns3-nr-mab/blob/lega
 The [L0 build](https://github.com/danielrluna/ns3-nr-mab/blob/legacy-v1.1/docs/legacy/L0-BUILD.md) compiled all 41 configured modules.
 Test discovery listed available tests without running them. Numerical agreement with historical research results remains unverified.
 
+### Research based on legacy-v1.0
+
+Daniel Rodrigues de Luna confirmed that the simulator code preserved in `legacy-v1.0` was used to generate the results reported in both works below.
+
+- **Doctoral thesis** — Daniel Rodrigues de Luna. *Particionamento Adaptativo de Banda em Sistemas 5G NR Utilizando Solução de Aprendizado de Máquina*. Universidade Federal do Rio Grande do Norte, Natal, Brazil, February 2023.
+- **Submitted manuscript** — Daniel R. de Luna, Fuad M. Abinader, Augusto Venâncio Neto and Vicente A. de Sousa Jr. *Reinforcement Learning based Bandwidth Part Adaptation for New Radio massive Machine-Type Communication*. Submitted to *Annals of Telecommunications*.
+
+The `legacy-v1.1` tooling was added later to reconstruct the build environment for this code.
+
 ## Table of Contents
 
 1. [An overview](#an-open-source-extension)  
