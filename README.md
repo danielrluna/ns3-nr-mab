@@ -1,6 +1,17 @@
 # The Extended 5GLENA-ns3 Framework
 ====================================
 
+## Which legacy tag should I use?
+
+| Tag | Purpose |
+| --- | --- |
+| [legacy-v1.0](https://github.com/danielrluna/ns3-nr-mab/tree/legacy-v1.0) (`7c74228`) | **Historical simulator source.** Use this snapshot to inspect the M3_v7 mMTC scenario, the NR energy model and the BWP selection policies. It is the source used by the L0 build scripts. |
+| [legacy-v1.1](https://github.com/danielrluna/ns3-nr-mab/tree/legacy-v1.1) (`6dbf352`) | **Reproduction environment (L0).** Start here to build the v1.0 simulator with Docker or Podman. This tag adds container scripts, build records, a test inventory and a scenario guide. The simulator source is unchanged. |
+
+Follow the [v1.1 quickstart](https://github.com/danielrluna/ns3-nr-mab/blob/legacy-v1.1/docs/legacy/QUICKSTART.md) for the container workflow.
+The [L0 build](https://github.com/danielrluna/ns3-nr-mab/blob/legacy-v1.1/docs/legacy/L0-BUILD.md) compiled all 41 configured modules.
+Test discovery listed available tests without running them. Numerical agreement with historical research results remains unverified.
+
 ## Table of Contents
 
 1. [An overview](#an-open-source-extension)  
