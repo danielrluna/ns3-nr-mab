@@ -22,6 +22,6 @@ Potential consequences require measurement. Priorities guide investigation.
 | R15 | High | The 21-cell M3_v7 topology carries high computational cost even for short runs. Wall time and memory are unmeasured. | Require explicit authorization and resource limits. Characterize cost before planning campaigns. |
 | R16 | High | M3_v7 learning candidates 1 and 2 share a center frequency expression despite different lower edges (lines 1644–1656). Physical impact unknown. | Record actual PHY mapping and frequency bounds in M1 fixtures. Evaluate any correction separately in M1.1. |
 
-All entries remain open after the L0 handoff. The inventory also found
+All entries remain open after the L0 handoff. L1 must assess scientific limitations on the historical stack before migration. Document residual risks and distinguish later modern validation from the L1 evidence. The inventory also found
 no dedicated FlowMonitor suite. Address measurement gaps with M1 fixtures
 and M1.1 validation. Operational closure does not certify scientific results.

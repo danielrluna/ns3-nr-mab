@@ -1,7 +1,7 @@
 # Research decisions
 
 1. L0 is the immutable historical tag legacy-v1.0. Use its resolved commit for exports. Never repair historical code in place. Historical build metadata is evidence only.
-2. Use the original scientific logic in L0 as the starting point for M1. L1 is optional and requires a specific scientific justification.
+2. Complete L1 before M1. Investigate scientific limitations on the historical stack and justify each correction against the immutable L0 control.
 3. Keep each version's results separate. The in-process controller provides no evidence of external E2 interoperability.
 4. Prefer rootless Podman for local recovery. Keep the host toolchain intact. Use Focal as a candidate based on compiler availability. The original OS is unknown. Restrict obsolete software to isolated reproduction.
 5. Preserve all original campaign scripts, seeds, notebooks, archives and caches until provenance and regeneration are established. Never infer completed runs from commands.
@@ -16,8 +16,8 @@ published history and never move a scientific tag.
 | Version | Branch purpose | Scientific reference |
 |---|---|---|
 | L0 | `legacy/reproduction` holds recovery instructions and tooling | Export only `legacy-v1.0` at `7c74228a3a21be8949b1317235e1d202e83ba978` |
-| L1 (optional) | Isolate justified legacy corrections | Compare each correction with L0 |
-| M1 | Port L0 to modern ns-3 and 5G-LENA | Document compatibility changes and upstream drift |
+| L1 (required) | Isolate justified legacy corrections on `legacy/scientific-validation` | Compare each correction with L0 |
+| M1 | Port reviewed L1 to modern ns-3 and 5G-LENA | Document compatibility changes and upstream drift |
 | M1.1 | Isolate modern scientific corrections | Evaluate each against M1 |
 | M2 | Develop contributions agreed with the researcher | Evaluate against M1.1 |
 | M3 (optional) | Investigate external O-RAN integration | Evaluate against M2 where applicable |
@@ -52,7 +52,9 @@ Do not select M2 proposals before discussion with the researcher.
 
 | Contrast | Intended attribution |
 |---|---|
-| L0 vs M1 | Combined modernization and porting effects |
+| L0 vs L1 | Isolated historical scientific corrections |
+| L1 vs M1 | Modernization and porting effects at matched scientific behavior |
+| L0 vs M1 | Combined correction and migration effects, with L1 as the intermediate control |
 | M1 vs M1.1 | Scientific and methodological corrections |
 | M1.1 vs M2 | New scientific contributions |
 | M2 vs M3, if applicable | External control integration |
@@ -72,12 +74,11 @@ multiple BWPs and simultaneous states, residual versus cumulative energy,
 bandwidth dependence, switching delay and energy, dimensional consistency
 and justified legacy comparisons. Keep R12 and the other scientific risks open.
 
-## Proposed release procedure (pending approval)
+## L0 release and required L1 planning
 
-Review and commit the documentation and helpers on legacy/reproduction,
-including the previously untracked inventory. Verify the approved commit
-and its diff against legacy-v1.0. Propose an annotated legacy-v1.1 tag
-for that tooling milestone. Keep every source export pinned to legacy-v1.0.
-After approval, publish and open a reviewed integration request into
-develop. Preserve history and review the scientific path diff again.
-This proposal authorizes no Git operation and changes no scientific version.
+The annotated legacy-v1.1 tag marks the L0 tooling release at 6dbf3528.
+develop advanced to that commit and legacy/scientific-validation branched
+from it. This decision supersedes the optional L1 path. Preserve the
+legacy-v1.0 source and L0 evidence. Keep the historical container helpers
+pinned to L0. Record the future L1 revision separately for every comparison.
+The current change covers planning only. No scientific work was started.

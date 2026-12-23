@@ -1,5 +1,13 @@
 # NS3-NR-MAB project status
 
+## L1 — Mandatory scientific validation and correction (planning only)
+
+L0 closed at legacy-v1.1 (6dbf3528). The required L1 phase on
+`legacy/scientific-validation` will investigate and correct scientific
+limitations in the historical simulator before M1. No investigation,
+implementation, test, compilation or simulation has begun in L1.
+Next agree on a scoped validation protocol with the researcher.
+
 ## L0 — Preservation and handoff
 
 On 2026-12-23, local and GitHub checks confirmed that `legacy-v1.0`
@@ -29,14 +37,7 @@ authorizing execution. The 21-cell scenario and its variants stay excluded.
 See the [roadmap](docs/project/ROADMAP.md), [decisions](docs/project/DECISIONS.md)
 and [change log](docs/project/CHANGELOG.md).
 
-L0 closure concerns preservation and reproducible access. Controlled
-behavioral references are deferred until needed. The [roadmap](docs/project/ROADMAP.md)
-starts M1 directly from L0. L1 is optional, corrections belong in M1.1,
-new research in M2 and optional external integration in M3.
-
-The [quickstart](docs/legacy/QUICKSTART.md), [scenario guide](docs/legacy/M3-V7-USAGE.md)
-and [scripts](containers/legacy/README.md) are ready for review. Bash
-checks, previews, Podman bind persistence and existing E recognition
-passed. Fresh wrapper builds, Docker engines and live scenarios remain
-unverified. The proposed legacy-v1.1 tag would identify tooling and
-documentation only. Publication and integration require separate approval.
+Historical behavioral references can be generated on demand. See the
+[quickstart](docs/legacy/QUICKSTART.md), [scenario guide](docs/legacy/M3-V7-USAGE.md)
+and [scripts](containers/legacy/README.md). Fresh wrapper builds, real Docker
+compatibility and scenario execution remain unverified.

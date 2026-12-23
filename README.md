@@ -55,7 +55,7 @@ controller timing and numerical equivalence remain open research questions.
 ## Research plan
 
 [Project status](PROJECT_STATUS.md) and the [roadmap](docs/project/ROADMAP.md)
-separate historical preservation (L0), optional legacy corrections (L1),
+separate historical preservation (L0), mandatory legacy validation and corrections (L1),
 a future CMake/API port retaining historical logic (M1), scientific corrections
 (M1.1), new contributions to be discussed (M2), and optional external O-RAN
 integration (M3). Keep changes on dedicated branches and follow [AGENTS.md](AGENTS.md).

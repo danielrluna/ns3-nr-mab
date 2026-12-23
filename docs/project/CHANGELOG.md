@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-23 — L0 closed and L1 required
+
+- Published the L0 tooling release legacy-v1.1 at 6dbf3528 and fast-forwarded develop. Created legacy/scientific-validation from that revision. L1 now precedes M1 and supersedes the earlier optional path.
+- Documentation only. No tests, builds, simulations or scientific investigations. All risks remain open. Next agree on the L1 protocol.
+
 ## 2026-12-23 — L0 preservation decisions
 
 - Separated the M1 port, M1.1 corrections, M2 research and optional M3 integration. L1 is optional. Recorded controlled contrasts and deferred historical behavioral measurements. No scientific execution.
