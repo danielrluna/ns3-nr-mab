@@ -22,3 +22,12 @@ published history and never move a scientific tag.
 
 Record the immutable tag and full commit in each campaign manifest.
 Future branch and tag names remain open. This review creates no new tags.
+
+## L0 validation and computational cost — 2026-12-23
+
+Use the successful configuration E build for staged validation. Preserve
+the 21-cell topology for historical reproduction. M3_v7 and its variants
+require explicit authorization even for short runs or few UEs. Authorize
+campaigns separately. Follow AGENTS.md for resource checks and monitoring.
+Prefer separate small functional cases. Plan large workloads only after
+measuring costs and confirming infrastructure availability.

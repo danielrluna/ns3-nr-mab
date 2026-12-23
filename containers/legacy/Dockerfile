@@ -12,7 +12,7 @@ RUN set -eu; \
     apt-get update; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       gcc-9-base=$rev cpp-9=$rev gcc-9=$rev g++-9=$rev \
-      libgcc-9-dev=$rev libstdc++-9-dev=$rev \
+      libgcc-9-dev=$rev libstdc++-9-dev=$rev libasan5=$rev \
       make libc6-dev pkg-config ca-certificates wget xz-utils \
       libsqlite3-dev libgsl-dev libxml2-dev libbz2-dev liblzma-dev \
       zlib1g-dev libffi-dev libssl-dev; \
@@ -22,7 +22,7 @@ RUN set -eu; \
     ln -s /usr/bin/gcc-9 /usr/local/bin/cc; \
     test "$(gcc -dumpfullversion)" = 9.3.0; \
     test "$(g++ -dumpfullversion)" = 9.3.0; \
-    useradd --create-home --uid 1001 researcher; \
+    /usr/sbin/useradd --create-home --uid 1001 researcher; \
     install -d -o researcher -g researcher /work /results /opt/python
 
 USER researcher

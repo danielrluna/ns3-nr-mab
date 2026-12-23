@@ -1,12 +1,12 @@
 # L0 scientific risk register
 
-All fourteen risks remain open. Observations describe source or repository evidence.
+All fifteen risks remain open. Observations describe source or repository evidence.
 Potential consequences require measurement. Priorities guide investigation.
 
 | ID | Priority | Evidence and uncertainty | Recommended closure test |
 |---|---|---|---|
 | R01 | High | VERSION says 3-dev. Exact upstream commit unknown. | Compare candidate trees and archive reproducible diffs. |
-| R02 | High | A 2022 Waf log exists. Original OS and cluster packages remain unknown. | Reconstruct toolchain and compare manifests with historic logs. |
+| R02 | High | Trial E matches 2022 global flags and modules. Python probes differ. Original OS and cluster packages remain unknown. | Phase 1.3 flags and loader checks passed. Compare controlled runs after regression tests. |
 | R03 | Critical | Policies use C rand(), outside ns-3 RngRun control. Replication dependence is possible. | Trace exploration across repeated and varied runs, then test assigned streams in L1. |
 | R04 | Critical | V1 rereads epsilon locally. Local agents retain state. Persistent decay may differ. | Trace epsilon before and after forced exploration across callbacks. |
 | R05 | Critical | Several PHYs feed one state and clock. Energy attribution may mix BWPs. | Replay staggered and simultaneous transitions, check totals and attribution. |
@@ -16,6 +16,7 @@ Potential consequences require measurement. Priorities guide investigation.
 | R09 | High | Repeated command options include PC and EE in one invocation. | Compare ordered arguments with runtime values and YAML. |
 | R10 | Medium | Slurm scripts and plotting paths reference historical home directories. | Replay one job in independent directories and compare inputs. |
 | R11 | Medium | Plotting passes n degrees of freedom to Student t. | Compare with n−1 for independent samples and document exclusions. |
-| R12 | High | nr-energy Waf test source list is empty. | Add analytical tests in a separate validation branch. |
+| R12 | High | Phase 1.3 linked nr-energy-test without test objects or defined dynamic symbols. | Add analytical tests in a separate validation branch. |
 | R13 | High | No explicit switch cost found in the examined energy path. Other effects remain uncertain. | Inspect RF, signaling, PHY activation, delay, HARQ and RLC traces. |
 | R14 | High | A complete raw dataset was not located in the checkout. | Recover external outputs and verify checksums, successful jobs and figure provenance. |
+| R15 | High | The 21-cell M3_v7 topology carries high computational cost even for short runs. Wall time and memory are unmeasured. | Require explicit authorization and resource limits. Characterize cost before planning campaigns. |

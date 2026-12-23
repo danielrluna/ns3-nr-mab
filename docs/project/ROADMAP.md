@@ -30,3 +30,11 @@ switch counts, dwell time, action frequencies, cumulative cost, convergence
 and Jain fairness. Use paired differences where pairing is justified. Use
 independent runs for inference and document sample size, exclusions and
 predeclared tolerances. Retain legacy metrics alongside conventional units.
+
+## Recovery checkpoint — 2026-12-23
+
+Phases 1.1–1.3 completed the environment, configuration comparison and
+full L0 build. Next inventory tests (1.4.1), then review a small subset
+for separately authorized execution (1.4.2). R12 remains open. Reduced
+cases are functional checks only. Preserve all 21 cells for historical
+reproduction. Neither the scenario nor its variants may run automatically.
