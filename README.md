@@ -1,161 +1,72 @@
-# The Extended 5GLENA-ns3 Framework
-====================================
+# NS3-NR-MAB
 
-## Table of Contents
+This research repository preserves an extended ns-3 and 5G-LENA simulator
+for studying energy-aware bandwidth part (BWP) selection in 5G NR massive
+machine-type communications (mMTC). It combines a custom radio energy
+model derived from [mmwave-energy](https://github.com/arghasen10/mmwave-energy)
+with fixed and random reference policies, decentralized multi-armed bandits
+(MAB) and two centralized variants. Central decisions occur inside the
+simulator. External Near-RT RIC and E2 interoperability remain research goals.
 
-1. [An overview](#an-open-source-extension)  
-2. [Framework composition](#framework-composition)  
-3. [Building the simulator](#building-the-simulator)  
-4. [Running simulations](#running-simulations)  
-5. [Documentation and references](#documentation-and-references)  
-6. [Development version and contributions](#development-version-and-contributions)
+## Getting started
 
----
-
-## An Open Source Extension
-
-This repository extends the **ns-3 network simulator** by integrating the **5GLENA framework (v1.2)** and an **energy consumption model** adapted from the [`mmwave-energy`](https://github.com/arghasen10/mmwave-energy) project.
-
-The base code is derived from the **ns-3-dev version (June 2021)** and remains fully compatible with the 5GLENA 5G NR stack.  
-This extended version introduces innovative features for **energy-efficient management of Bandwidth Parts (BWPs)** through **Multi-Armed Bandit (MAB)** algorithms operating in **both decentralized and centralized** modes.
-
-The framework supports research on:
-- 5G NR experimentation  
-- IoT/mMTC traffic modeling  
-- Machine Learning-based RRM (Radio Resource Management)  
-- Energy-aware scheduling and BWP switching dynamics  
-
----
-
-## Framework Composition
-
-This version integrates three key components:
-
-1. **ns-3-dev (June 2021)**  
-   The discrete-event simulation core.
-
-2. **5GLENA v1.2**  
-   A 5G NR simulation framework implementing PHY/MAC/RLC layers with gNB–UE topology control and RAN slicing support.
-
-3. **mmwave-energy Extension**  
-   Energy profiling system derived from [`mmwave-energy`](https://github.com/arghasen10/mmwave-energy), extended to model BWP-specific power states and dynamic adaptation.
-
-### New Functionalities
-
-- **Decentralized BWP Management (MAB-based):**  
-  Each UE autonomously selects its active BWP based on local performance rewards.
-
-- **Centralized BWP Management (Near-RT RIC Integration):**  
-  A control logic entity coordinates UE BWPs through centralized learning policies.
-
-- **Energy State Profiling:**  
-  Monitors instantaneous and accumulated power consumption across transmission, reception, idle, and sleep states per BWP.
-
----
-
-## Building the Simulator
-
-To build the simulation framework and included examples, use the standard *waf* system as in ns-3.
-
-From the root directory (containing this README), execute:
+Use the tooling branch for these commands. The scripts obtain scientific
+sources from the immutable tag `legacy-v1.0`. On Linux amd64, choose rootless
+Podman or Docker Engine. Read the [researcher quickstart](docs/legacy/QUICKSTART.md)
+for prerequisites, storage, runtime selection and reuse.
 
 ```bash
-./waf configure --enable-examples
-./waf
-```
-The compiled binaries will be placed in the `build/` directory.
-
-### Requirements
-
-- GCC or Clang (C++17 or later)  
-- Python 3.x  
-- Make, Git, CMake (for optional modules)  
-- ns-3 waf build system (included)
-
-For custom options, refer to `doc/build.txt`.
-
----
-
-## Running Simulations
-
-The main simulation script is located in:
-
-
-```bash
-scratch/NrMmtc-M3_v7.cc
+git clone --branch legacy/reproduction https://github.com/danielrluna/ns3-nr-mab.git
+cd ns3-nr-mab
+./containers/legacy/build-image.sh
+./containers/legacy/build-simulator.sh
+./containers/legacy/run-simulation.sh --dry-run --defaults
 ```
 
-To execute it, run:
+The last command prints a plan. **The M3_v7 scenario has 21 cells and
+high computational cost even with few UEs.** Review the
+[scenario reference](docs/legacy/M3-V7-USAGE.md) and obtain explicit
+authorization for a single run. Never start campaigns from the historical
+scripts as a routine check.
 
-```bash
-./waf --run "scratch/NrMmtc-M3_v7"
-```
+## What has been recovered
 
-## Example Parameters
+L0 uses the June 2021 ns-3-dev snapshot, 5G-LENA NR-v1.2, Waf 2.0.21,
+GCC/G++ 9.3.0, C++17 and Python 3.9.7. Exact upstream revisions and the
+original operating system remain uncertain. The reconstructed Ubuntu 20.04
+environment built all 41 configured modules with [configuration E](docs/legacy/L0-CONFIGURATION.md).
+See the [build record](docs/legacy/L0-BUILD.md) and
+[test inventory](docs/legacy/L0-TEST-INVENTORY.md). Test discovery did
+not execute test cases. Energy attribution, BWP transitions, random streams,
+controller timing and numerical equivalence remain open research questions.
 
-Example configurations can be modified directly in the script or via command-line arguments, e.g.:
+## Repository map
 
-```bash
-./waf --run "scratch/NrMmtc-M3_v7 --MabOn=1 --ueNumScenario=50 --simTime=10"
-```
-## Documentation and References
+| Location | Contents |
+|---|---|
+| [src](src) | ns-3 modules including [NR](src/nr), [NR energy](src/nr-energy), [LTE](src/lte) and [energy](src/energy) |
+| [scratch](scratch) | [Historical M3_v7](scratch/NrMmtc-M3_v7.cc) and related scenarios |
+| [ScriptsCampaign](ScriptsCampaign) and [ScriptsPlot](ScriptsPlot) | Archived campaign generation, cluster commands and analysis. Paths and repeated arguments require review. |
+| [containers/legacy](containers/legacy/README.md) | Toolchain recipe and Bash helpers |
+| [docs/legacy](docs/legacy) | Environment evidence, build, inventory and operating instructions |
+| [docs/project](docs/project) | Decisions, risks, roadmap and change log |
+| build/ | Historical build evidence in the original tree. Never reuse it as a new build. |
 
-Further documentation can be accessed through:
+## Research plan
 
-- **ns-3 Official Site:** [https://www.nsnam.org](https://www.nsnam.org)  
-- **5GLENA Framework:** [https://cttc-lena.gitlab.io/5glena/](https://cttc-lena.gitlab.io/5glena/)  
-- **Energy Model Source:** [https://github.com/arghasen10/mmwave-energy](https://github.com/arghasen10/mmwave-energy)  
-- **API Reference (Doxygen):** [https://www.nsnam.org/doxygen/index.html](https://www.nsnam.org/doxygen/index.html)
+[Project status](PROJECT_STATUS.md) and the [roadmap](docs/project/ROADMAP.md)
+separate historical preservation (L0), optional legacy corrections (L1),
+a future CMake/API port retaining historical logic (M1), scientific corrections
+(M1.1), new contributions to be discussed (M2), and optional external O-RAN
+integration (M3). Keep changes on dedicated branches and follow [AGENTS.md](AGENTS.md).
 
-Documentation includes:
-- Tutorial and usage examples  
-- Reference manuals  
-- Developer guidelines for extending models  
+## License, attribution and resources
 
----
-
-## Development Version and Contributions
-
-To clone or update this project:
-
-```bash
-git clone https://github.com/<yourusername>/5glena-ns3-bwp-mab.git
-```
-
-We encourage open collaboration and contribution to enhance:
-- 5G NR models  
-- RRM and energy algorithms  
-- BWP adaptation strategies  
-- Integration with near-RT RIC or MAESTRO platforms  
-
-Refer to the ns-3 contribution guide:  
-[https://www.nsnam.org/developers/contributing-code/](https://www.nsnam.org/developers/contributing-code/)
-
----
-## Future Work and Planned Updates
-
-This extended version of the simulator is currently based on **ns-3-dev (June 2021)** and **5GLENA v1.2**.  
-Future releases aim to expand its capabilities and ensure alignment with modern open RAN paradigms.
-
-### Planned updates include:
-
-1. **Migration to newer ns-3 and 5G-LENA versions**  
-   - Refactoring and validation of all custom modules (BWP management, MAB algorithms, and energy modeling) to ensure compatibility with the latest stable releases of the 5G-LENA framework and ns-3 core.  
-   - Updating deprecated APIs and improving code structure for long-term maintainability.
-
-2. **Compliance with the O-RAN Alliance specifications**  
-   - Integration of interfaces to support interaction with **O-RAN RIC** components (near-RT and non-RT).  
-   - Definition of **E2 nodes**, **xApp/rApp communication**, and standardized control messages for real-time RRM experimentation.  
-   - Enabling this version to act as an **O-RAN-compliant simulation environment**, suitable for testing intelligent control strategies within open RAN architectures.
-
-These updates are intended to make this repository a bridge between **academic network simulation** and **O-RAN-compliant testbed experimentation**.
-
-
-## Acknowledgments
-
-This work extends the contributions of:
-- The **ns-3 Consortium**  
-- The **CTTC 5GLENA Development Team**  
-- The **mmwave-energy** authors  
-
-The extended version has been developed in the context of research on **energy-aware BWP adaptation** and **machine learning-based 5G network optimization**.
+The repository includes the [GNU General Public License version 2](LICENSE).
+Consult individual source notices and the [NR license section](src/nr/README.md)
+for applicable terms. Retain upstream authorship and license notices.
+We acknowledge the ns-3 Consortium, CTTC 5G-LENA team and mmwave-energy
+authors. See [AUTHORS](AUTHORS), [contribution guidance](CONTRIBUTING.md),
+[ns-3](https://www.nsnam.org), [Doxygen](https://www.nsnam.org/doxygen/index.html)
+and [5G-LENA](https://cttc-lena.gitlab.io/5glena/). Upstream documentation
+can describe APIs newer than this snapshot.

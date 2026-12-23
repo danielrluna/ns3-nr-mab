@@ -1,19 +1,21 @@
-# Recovery and validation roadmap
+# Scientific roadmap
 
-| Stage | Work | Evidence required to advance |
+| Version | Scope | Evidence and boundaries |
 |---|---|---|
-| 0 Preservation | Verify L0 tag and inventory historical inputs | Full commit, unchanged tracked inputs, archive inventory and provenance gaps recorded |
-| 1 Recovery | Provision storage and rootless engine, build image and configure a clean export offline | Image ID, package manifest, compiler and Python versions, Waf configuration, clean build, tests and one small scenario with expected traces |
-| 2 L0 baseline | Repeat deterministic tests, then historical subsets | Repeated run manifests and outputs, documented disagreements with any recovered historical data |
-| 3 Upstream comparison | Locate June 2021 ns-3-dev and NR-v1.2 source revisions | Per-module differences, patches, confidence in upstream identity and unresolved differences |
-| 4 L1 | Isolate one correction at a time | Regression tests, paired L0 comparisons, uncertainty and rationale for every change |
-| 5 M1 | Verify an official compatible pair, then port energy, metrics, policies, BWP management and mMTC incrementally | Upstream tests, module tests and L1 comparisons separating PHY, QoS and scheduler changes |
-| 6 Paper | Run approved campaigns and regenerate figures | Archived raw data, analysis environment, independent replications, confidence intervals and provenance |
-| Optional M2 | Assess LORI, E2 telemetry, control and xApp support | Demonstrated external control, measured latency, overhead and explicit control semantics |
+| L0 — Historical Legacy Implementation | Preserve June 2021 ns-3-dev, 5G-LENA NR-v1.2 and original science with a reconstructed container | Source tag, E build, inventory and documented usage. Behavioral reference runs may follow on demand. |
+| L1 — Corrected Legacy Implementation (Optional) | Correct the old stack only for a specific scientific reason | Isolate and assess changes against L0. No prerequisite for M1. |
+| M1 — Modernized Historical Implementation | Select a compatible modern ns-3/5G-LENA pair. Port L0 to CMake and adapt APIs for energy, BWP management, MAB, reference policies and M3_v7 | Preserve initial logic. Build analytical and unit test infrastructure. Track upstream changes and identify migration regressions. |
+| M1.1 — Scientifically Corrected Modern Implementation | Address audit findings, validate energy analytically and experimentally, review randomness, metrics, controller synchronization and BWP selection | Document and evaluate each correction separately |
+| M2 — New Scientific Contributions | Agree on proposals with the researcher for the final article | Compare with earlier versions, run authorized campaigns and produce statistical analyses and reproducible results |
+| M3 — External O-RAN Integration (Optional) | Investigate external Near-RT RIC, E2 and potential xApps | Evaluate technical and experimental feasibility, latency and overhead |
+
+The primary path is L0 → M1 → M1.1 → M2. Follow the
+[controlled contrasts](DECISIONS.md) and preserve dated audits. No
+migration or experimental campaign is part of L0 closure.
 
 ## Validation design
 
-Start with one UE and one BWP. Check energy against the analytical sum of
+For future authorized validation in separate functional fixtures, start with one UE and one BWP. Check energy against the analytical sum of
 voltage × state current × duration, including the last interval. Repeat with
 two BWPs, prescribed switches, overlapping states and no traffic. Verify
 application bytes, flow mapping, actual PHY use and transition timing.
@@ -31,10 +33,9 @@ and Jain fairness. Use paired differences where pairing is justified. Use
 independent runs for inference and document sample size, exclusions and
 predeclared tolerances. Retain legacy metrics alongside conventional units.
 
-## Recovery checkpoint — 2026-12-23
+## L0 preservation checkpoint — 2026-12-23
 
-Phases 1.1–1.3 completed the environment, configuration comparison and
-full L0 build. Next inventory tests (1.4.1), then review a small subset
-for separately authorized execution (1.4.2). R12 remains open. Reduced
-cases are functional checks only. Preserve all 21 cells for historical
-reproduction. Neither the scenario nor its variants may run automatically.
+The E build and Phase 1.4.1 inventory are complete. Preserve the proposed
+1.4.2 checks for a future need. No execution is required for closure.
+The expensive 21-cell topology must remain intact for historical runs.
+Every such scenario or variant requires explicit authorization.

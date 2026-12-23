@@ -1,91 +1,48 @@
-# L0 toolchain and offline recovery
+# L0 container tools
 
-Run from the repository root in Bash on amd64. These instructions assume
-an approved rootless Podman installation, matching host UID/GID 1001 and
-sufficient storage. Review [environment and sizing](../../docs/legacy/ENVIRONMENT.md)
-first. Do not start a full build on the audited 6.2 GiB filesystem.
-The engine needs network access only for image preparation. No repository
-content is copied into the image. Use a fresh persistent directory per trial.
+Start with the [quickstart](../../docs/legacy/QUICKSTART.md) for host
+requirements, resource planning, storage and cleanup. The tooling checkout
+contains the recipe. It never supplies simulator sources to the image.
+The [Dockerfile](Dockerfile) pins Ubuntu 20.04 by digest, the GCC 9.3.0
+family including libasan5 and the CPython 3.9.7 archive checksum. The
+[build context filter](../../.dockerignore) excludes the historical tree.
 
-## 1. Preflight and online toolchain build
-
-Set L0_STORAGE to an existing writable directory outside the checkout on
-expanded storage. Inspect available space on both filesystems. Stop if
-the engine is not rootless or storage has not been provisioned.
+From the checkout root, choose one runtime and an absolute path outside
+Git. Omit L0_RUNTIME to prefer Podman automatically. The defaults below
+illustrate a new workspace.
 
 ```bash
-set -euo pipefail
-: "${L0_STORAGE:?Set L0_STORAGE to an expanded persistent filesystem}"
-test "$(id -u)" = 1001
-test "$(id -g)" = 1001
-test "$(podman info --format '{{.Host.Security.Rootless}}')" = true
-graph=$(podman info --format '{{.Store.GraphRoot}}')
-df -h "$graph" "$L0_STORAGE"
-rev=7c74228a3a21be8949b1317235e1d202e83ba978
-test "$(git rev-parse 'legacy-v1.0^{commit}')" = "$rev"
+export L0_RUNTIME=podman
+export L0_TRIAL="$HOME/.local/share/ns3-nr-mab/l0"
+./containers/legacy/build-image.sh --dry-run
+./containers/legacy/build-simulator.sh --dry-run
+./containers/legacy/run-simulation.sh --dry-run --defaults
 ```
 
-After reviewing capacity, continue in the same shell. This builds CPython
-and the toolchain image only. The simulator is compiled separately.
+| Entry point | Behavior without --dry-run |
+|---|---|
+| [build-image.sh](build-image.sh) | Build localhost/ns3-nr-mab:l0 using PYTHON_JOBS=1. Save image records in a unique images/build.* directory. |
+| [build-simulator.sh](build-simulator.sh) | Export legacy-v1.0 after checking its commit, exclude historical build and bytecode caches, configure E and build with JOBS=1 by default. Reuse a completed E trial without reconfiguration. |
+| [run-simulation.sh](run-simulation.sh) | Display help without parameters. With --defaults or scenario arguments, run one explicitly authorized high-cost 21-cell scenario in a unique runs/run.*/data directory. |
+| [common.sh](common.sh) | Internal Bash functions for argument handling, tag and image checks, cache validation and offline container mounts. |
 
-```bash
-trial=$(mktemp -d "$L0_STORAGE/l0.XXXXXXXX")
-mkdir "$trial/work" "$trial/results"
-out="$trial/results"
-image=localhost/ns3-nr-mab:l0
-podman build --build-arg PYTHON_JOBS=1 -t "$image" \
-  -f containers/legacy/Dockerfile . 2>&1 | tee "$out/image-build.log"
-image=$(podman image inspect --format '{{.Id}}' "$image")
-printf '%s\n' "$image" > "$out/image-id.txt"
-printf '%s\n' "$rev" > "$out/commit.txt"
-```
+All entry points accept --help, --dry-run and --runtime. Valid runtime
+values are auto, podman, docker and podman-docker. The last invokes docker
+and checks its Podman identity. L0_IMAGE selects the local image tag.
+Once a trial is configured, its recorded image ID takes precedence.
+Only local Linux rootless Podman has been exercised on real containers.
 
-## 2. Export clean sources and configure offline
+The compiler sees /work read-write and /results for logs and manifests.
+The simulation sees /work read-only and /results as a new writable working
+directory. Both run with --network=none, --pull=never, numeric host UID/GID
+and Podman keep-id where applicable. The host checkout is never mounted.
+The build uses `CXXFLAGS="-Wall -g -O0 -std=c++17"` and the
+[configuration E](../../docs/legacy/L0-CONFIGURATION.md) debug profile.
+The build log is verbose. Do not treat a failed trial as complete or
+restart an active build. The incomplete marker stays on failure.
 
-The export uses the verified commit, excluding historical build and Python
-caches. It ignores uncommitted files. No host checkout is mounted.
-The container writes only to the private trial directories and temporary
-storage. Keep the same absolute container path across invocations.
-
-```bash
-git archive "$rev" -- . ':(exclude)build' ':(exclude)**/__pycache__/**' \
-  ':(exclude)__pycache__' | tar -xf - -C "$trial/work"
-test ! -e "$trial/work/build"
-test -x "$trial/work/waf"
-run_l0() {
-  podman run --rm --pull=never --network=none --userns=keep-id \
-    --user 1001:1001 -e JOBS="${JOBS:-1}" \
-    -v "$trial/work:/work:rw" -v "$out:/results:rw" "$image" "$@"
-}
-run_l0 bash -ec '
-  cp /opt/python/toolchain.txt /results/
-  sha256sum waf > /results/waf.sha256
-  ./waf --version
-  ./waf --build-profile=debug --enable-examples --enable-tests \
-    --disable-python --cxx-standard=-std=c++17 configure
-  cp build/config.log build/c4che/_cache.py /results/
-' 2>&1 | tee "$out/configure.log"
-grep -E '^(CC_VERSION|CXXFLAGS |ENABLE_(EXAMPLES|TESTS|PYTHON_BINDINGS|GSL|LIBXML2)|HAVE_SQLITE3)' "$out/_cache.py"
-df -h "$graph" "$trial"
-```
-
-Verify GCC/G++ 9.3.0, Python 3.9.7, Waf 2.0.21, debug C++17,
-SQLite/GSL/XML, examples and tests enabled and bindings disabled.
-Stop on any mismatch. If configuration fails, inspect the private work
-directory and configure.log. Start another trial in a fresh directory.
-
-## 3. Full build only after capacity and configuration review
-
-```bash
-JOBS=1
-run_l0 bash -ec 'test "$JOBS" -ge 1 && ./waf -j"$JOBS"' \
-  2>&1 | tee "$out/build.log"
-du -sh "$trial/work/build" "$out"
-```
-
-The helper and variables live in the current shell. Keep the trial path
-and image ID for later reuse. Increase JOBS only after measuring peak use.
-For future authorized tests use a distinct directory under /results per
-run and Waf --cwd pointing there. Files persist in the host results directory.
-Archive commands, effective parameters, exit codes and checksums with traces.
-No campaigns are started by this recipe.
+The [original build evidence](../../docs/legacy/L0-BUILD.md) records
+the commands used before these helpers were introduced. The
+[environment history](../../docs/legacy/ENVIRONMENT.md) explains the two
+recipe fixes. [Scenario arguments](../../docs/legacy/M3-V7-USAGE.md)
+must be reviewed before an authorized run. No helper launches a campaign.

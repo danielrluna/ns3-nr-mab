@@ -1,5 +1,15 @@
 # Change log
 
+## 2026-12-23 — L0 preservation decisions
+
+- Separated the M1 port, M1.1 corrections, M2 research and optional M3 integration. L1 is optional. Recorded controlled contrasts and deferred historical behavioral measurements. No scientific execution.
+- Added image, simulator and single-run wrappers, the external quickstart and a static M3_v7 reference. Reviewed 11,800 command lines. Recorded the candidate-center discrepancy as R16 without changing the source. Verified Bash syntax, previews, mock argument and error paths, Podman E reuse, bind persistence and 372 ELF checksums. Docker and fresh wrapper builds remain unverified. No tests, scenarios or campaigns ran. Next review the proposed tooling release.
+
+## 2026-12-23 — Phase 1.4.1 L0 inventory (local review)
+
+- Checked the E runner digest and inspected the parser. Used only help and typed listing in a read-only offline container. Matched 337 suites to source files and classified 11,058 case registrations. Reviewed seven energy example paths statically.
+- No suites, examples or simulations ran. Costs remain estimates. R12 stays open. Review the [low-cost sequence](../legacy/L0-TEST-INVENTORY.md) before authorizing individual checks.
+
 ## 2026-12-23 — Phase 1.3 controlled L0 build
 
 - Verified the local image and E checksums. Started the offline single-job verbose build with separate monitoring and logs. Waf exited 0 after 6,024 seconds. The container peaked at 2.39 GiB and used no swap.
@@ -36,7 +46,7 @@
 
 ## 2026-12-23 — L0 preservation review
 
-- Confirmed the local and GitHub L0 tag and the published preparation commit. Recorded the branch policy and separate L1, M1 and optional M2 milestones.
+- Confirmed the local and GitHub L0 tag and the published preparation commit. Recorded the branch policy and separate L1, M1 and the then-optional M2 milestone (superseded by the six-version plan).
 - Compared paths with L0, checked whitespace, local links and shell syntax, and screened the 11 added files for credentials and sensitive paths. No findings. No builds or simulations.
 - Storage remains limited to 5.9 GiB free and neither container engine was on PATH. Provision expanded storage and an approved rootless engine before the first image trial.
 

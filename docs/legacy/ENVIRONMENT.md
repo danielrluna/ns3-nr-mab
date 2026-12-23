@@ -218,3 +218,14 @@ Use E for the first authorized build and preserve A as a control.
 The [Phase 1.3 build](L0-BUILD.md) succeeded using E. Earlier failed
 attempts and estimates above are historical records. Build resource
 measurements cannot estimate the wall time of 21-cell simulations.
+
+## L0 handoff — 2026-12-23
+
+Use the [quickstart](QUICKSTART.md) and [container entry points](../../containers/legacy/README.md).
+The fixed 1001 mapping describes the measured run. The helpers pass host
+UID/GID and use Podman keep-id. The image and Dockerfile are unchanged.
+A real Podman probe mounted E read-only, confirmed CXXFLAGS and uid/gid
+1001 and persisted literal arguments in a separate host directory.
+All 372 recorded ELF checksums matched. The scripts did not rebuild E.
+Other IDs, Docker and the compatibility wrapper remain unverified on
+real containers. No scientific workload was started.
