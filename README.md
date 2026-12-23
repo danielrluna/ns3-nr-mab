@@ -1,6 +1,26 @@
 # The Extended 5GLENA-ns3 Framework
 ====================================
 
+## Which legacy tag should I use?
+
+| Tag | Purpose |
+| --- | --- |
+| [legacy-v1.0](https://github.com/danielrluna/ns3-nr-mab/tree/legacy-v1.0) (`7c74228`) | **Historical simulator source.** Use this snapshot to inspect the M3_v7 mMTC scenario, the NR energy model and the BWP selection policies. It is the source used by the L0 build scripts. |
+| [legacy-v1.1](https://github.com/danielrluna/ns3-nr-mab/tree/legacy-v1.1) (`6dbf352`) | **Reproduction environment (L0).** Start here to build the v1.0 simulator with Docker or Podman. This tag adds container scripts, build records, a test inventory and a scenario guide. The simulator source is unchanged. |
+
+Follow the [v1.1 quickstart](https://github.com/danielrluna/ns3-nr-mab/blob/legacy-v1.1/docs/legacy/QUICKSTART.md) for the container workflow.
+The [L0 build](https://github.com/danielrluna/ns3-nr-mab/blob/legacy-v1.1/docs/legacy/L0-BUILD.md) compiled all 41 configured modules.
+Test discovery listed available tests without running them. Numerical agreement with historical research results remains unverified.
+
+### Research based on legacy-v1.0
+
+Daniel Rodrigues de Luna confirmed that the simulator code preserved in `legacy-v1.0` was used to generate the results reported in both works below.
+
+- **Doctoral thesis** — Daniel Rodrigues de Luna. *Particionamento Adaptativo de Banda em Sistemas 5G NR Utilizando Solução de Aprendizado de Máquina*. Universidade Federal do Rio Grande do Norte, Natal, Brazil, February 2023.
+- **Submitted manuscript** — Daniel R. de Luna, Fuad M. Abinader, Augusto Venâncio Neto and Vicente A. de Sousa Jr. *Reinforcement Learning based Bandwidth Part Adaptation for New Radio massive Machine-Type Communication*. Submitted to *Annals of Telecommunications*.
+
+The `legacy-v1.1` tooling was added later to reconstruct the build environment for this code.
+
 ## Table of Contents
 
 1. [An overview](#an-open-source-extension)  
