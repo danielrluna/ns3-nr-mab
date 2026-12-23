@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-23 — L0 preservation review
+
+- Confirmed the local and GitHub L0 tag and the published preparation commit. Recorded the branch policy and separate L1, M1 and optional M2 milestones.
+- Compared paths with L0, checked whitespace, local links and shell syntax, and screened the 11 added files for credentials and sensitive paths. No findings. No builds or simulations.
+- Storage remains limited to 5.9 GiB free and neither container engine was on PATH. Provision expanded storage and an approved rootless engine before the first image trial.
+
 ## Phase 1 preparation — L0
 
 - Verified local develop and legacy-v1.0 against 7c74228a and created legacy/reproduction.
